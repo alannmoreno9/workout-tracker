@@ -17,7 +17,7 @@ let weekendMakeupDay = null;
 const DAY_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const WEEKDAY_PLANS = {
-  1: {label:'Chest + Biceps', workouts:['cardio','chest','biceps','abs']},
+  1: {label:'Chest + Biceps', workouts:['cardio','chest','biceps']},
   2: {label:'Legs', workouts:['cardio','legs','abs']},
   3: {label:'Back + Triceps', workouts:['cardio','back','triceps','abs']},
   4: {label:'Legs', workouts:['cardio','legs','abs']},
@@ -482,19 +482,27 @@ function hasRecordForDateWorkout(date,wid){
   return (state.history||[]).some(r=>r.date===date && r.workout===wid);
 }
 function countCompletedDisplaySections(schedule,date=today()){
-  if(!schedule) return {completed:0,total:5};
+  if(!schedule) return {completed:0,total:0};
 
   let completed=0;
+  let total=3; // Sleep, Body Weight, Cardio
 
   if((state.sleepHistory||[]).some(r=>r.date===date)) completed++;
   if((state.bodyWeightHistory||[]).some(r=>r.date===date)) completed++;
   if(hasRecordForDateWorkout(date,'cardio')) completed++;
-  if(hasRecordForDateWorkout(date,'abs')) completed++;
+
+  if(schedule.workouts.includes('abs')){
+    total++;
+    if(hasRecordForDateWorkout(date,'abs')) completed++;
+  }
 
   const mainIds=schedule.workouts.filter(id=>!['cardio','abs'].includes(id));
-  if(mainIds.length && mainIds.every(id=>hasRecordForDateWorkout(date,id))) completed++;
+  if(mainIds.length){
+    total++;
+    if(mainIds.every(id=>hasRecordForDateWorkout(date,id))) completed++;
+  }
 
-  return {completed,total:5};
+  return {completed,total};
 }
 function lastCompletedDayDate(schedule){
   if(!schedule) return '';
@@ -1038,7 +1046,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=42',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=43',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

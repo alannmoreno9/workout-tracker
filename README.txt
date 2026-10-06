@@ -378,3 +378,15 @@ VERSION 42 BICEPS EXERCISE
 - Added "Life Fitness Biceps Curl (Plate)" to Monday's Chest + Biceps workout.
 - Placed directly under "Curl Reverse (Bar)".
 - No other behavior changed.
+
+
+VERSION 43 MONDAY ABS REMOVAL
+- Removed Abs from Monday's Exercise section.
+- Monday Exercise now contains only:
+  Chest
+  Biceps
+  Forearms
+- Monday daily completion now uses 4 items:
+  Sleep, Body Weight, Cardio, Exercise.
+- Other weekdays continue to include Abs and remain 5-item days.
+- No other workout order, saved history, sleep, cardio, or progress behavior changed.
