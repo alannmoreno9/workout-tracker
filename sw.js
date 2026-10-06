@@ -1,10 +1,10 @@
 'use strict';
-const CACHE='workout-tracker-secure-v41';
+const CACHE='workout-tracker-secure-v42';
 const ASSETS=[
   './',
   './index.html',
-  './styles.css?v=41',
-  './app.js?v=41',
+  './styles.css?v=42',
+  './app.js?v=42',
   './plan.json',
   './manifest.webmanifest',
   './apple-touch-icon.png',

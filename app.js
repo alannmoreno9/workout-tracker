@@ -1038,7 +1038,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=41',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=42',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

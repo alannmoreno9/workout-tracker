@@ -372,3 +372,9 @@ VERSION 41 ONE-SCREEN DAILY INPUT
 - Added a Save Exercise button directly on Home.
 - Kept the existing 0/5 daily completion tracker and saved-history behavior.
 - The separate individual workout screens remain available under All individual workouts.
+
+
+VERSION 42 BICEPS EXERCISE
+- Added "Life Fitness Biceps Curl (Plate)" to Monday's Chest + Biceps workout.
+- Placed directly under "Curl Reverse (Bar)".
+- No other behavior changed.
