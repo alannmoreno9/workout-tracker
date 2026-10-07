@@ -275,11 +275,94 @@ function scheduleWorkoutObjects(schedule){
 function dayWorkoutDisplayItems(schedule){
   return scheduleWorkoutObjects(schedule).map(w=>w.name);
 }
-function appendExerciseSections(container,id){
+function trackableSectionNames(id){
+  const w=PLAN.find(x=>x.id===id);
+  return w ? w.sections.filter(([,exs])=>exs.length).map(([sec])=>sec) : [];
+}
+function sectionDisplayName(id,sec){
+  const labels={
+    'abs||ABS 1 x (3 x 12)':'Abs',
+    'biceps||BICEPS 3 x (3 x 12)':'Biceps',
+    'biceps||FOREARMS 1 x (3 x 12)':'Forearms',
+    'chest||CHEST 3 x (3 x 12)':'Chest',
+    'back||BACK 3 x (3 x 12)':'Back',
+    'back||LOW BACK 1 x (3 x 12)':'Lower Back',
+    'triceps||TRICEPS 3 x (3 x 6)':'Triceps',
+    'traps||TRAPS':'Traps',
+    'legs||TEST BOOSTER - BE A MAN❗':'Leg Presses',
+    'legs||BUTT - NO SAGGING❗':'Glutes',
+    'legs||LEGS - NO TOP HEAVY❗':'Legs',
+    'legs||CALFS - NO CHICKEN LEGS❗':'Calves',
+    'shoulders||PRESSES':'Presses',
+    'shoulders||LIFTS':'Lifts',
+    'shoulders||FLYS':'Flys'
+  };
+  return labels[id+'||'+sec] || sec.replace(/\s+\d+\s*x\s*\([^)]*\)$/i,'').replace(/❗/g,'').trim();
+}
+function recordForDateWorkout(date,id){
+  return (state.history||[]).find(r=>r.date===date && r.workout===id) || null;
+}
+function sectionSavedForDate(date,id,sec){
+  const rec=recordForDateWorkout(date,id);
+  if(!rec) return false;
+  if(!Array.isArray(rec.savedSections)) return true; // legacy full-workout save
+  return rec.savedSections.includes(sec);
+}
+function saveExerciseSection(id,sec){
+  const w=PLAN.find(x=>x.id===id);
+  const section=w?.sections.find(([name])=>name===sec);
+  if(!w || !section || !section[1].length) return false;
+
+  const date=today();
+  let idx=state.history.findIndex(x=>x.date===date&&x.workout===id);
+  let record;
+
+  if(idx>=0){
+    record=state.history[idx];
+    record.cardio=record.cardio||{};
+    record.weights=record.weights||{};
+    if(!Array.isArray(record.savedSections)){
+      // Records created before section-level saving represented a full workout.
+      record.savedSections=trackableSectionNames(id);
+    }
+  }else{
+    record={date,workout:id,cardio:{},weights:{},savedSections:[]};
+  }
+
+  for(const [ex] of section[1]){
+    const v=getWeight(id,sec,ex);
+    if(v!=='' && v!=null && Number.isFinite(Number(v))) record.weights[ex]=Number(v);
+    else delete record.weights[ex];
+  }
+
+  if(!record.savedSections.includes(sec)) record.savedSections.push(sec);
+
+  if(idx>=0) state.history[idx]=record;
+  else state.history.push(record);
+
+  state.history.sort((a,b)=>a.date.localeCompare(b.date));
+  persist(sectionDisplayName(id,sec)+' saved');
+  return true;
+}
+function appendExerciseSections(container,id,options={}){
   const w=PLAN.find(x=>x.id===id);
   if(!w) return;
+  const useSectionSave=!!options.sectionSave;
+
   for(const [sec,exs] of w.sections){
     const box=sectionBox(sec, sec.includes(' x (') ? '' : 'subsection');
+
+    let saveBtn=null;
+    let saveStatus=null;
+    const label=sectionDisplayName(id,sec);
+    const markUnsavedChanges=()=>{
+      if(!useSectionSave || !saveBtn || !saveStatus) return;
+      if(sectionSavedForDate(today(),id,sec)){
+        saveBtn.textContent='Save '+label;
+        saveStatus.textContent='Changes not saved';
+      }
+    };
+
     for(const [ex] of exs){
       const key=k(id,sec,ex);
       const row=el('div','row'+(state.checks[key]?' done':''));
@@ -289,7 +372,10 @@ function appendExerciseSections(container,id){
       weight.className='weight'; weight.inputMode='decimal'; weight.autocomplete='off';
       weight.value=getWeight(id,sec,ex); weight.placeholder='—';
       weight.setAttribute('aria-label','Weight for '+ex);
-      weight.addEventListener('change',()=>setWeight(key,weight.value));
+      weight.addEventListener('change',()=>{
+        setWeight(key,weight.value);
+        markUnsavedChanges();
+      });
       const check=document.createElement('input');
       check.type='checkbox'; check.className='check'; check.checked=!!state.checks[key];
       check.setAttribute('aria-label','Completed '+ex);
@@ -299,6 +385,24 @@ function appendExerciseSections(container,id){
       });
       ctrls.append(weight,check); row.append(nameWrap,ctrls); box.append(row);
     }
+
+    if(useSectionSave && exs.length){
+      const action=el('div','section-save-wrap');
+      const alreadySaved=sectionSavedForDate(today(),id,sec);
+      saveBtn=el('button','primary section-save-btn',alreadySaved?'✓ Saved':'Save '+label);
+      saveBtn.type='button';
+      saveStatus=el('div','section-save-status',alreadySaved?'Saved today':'Not saved for today yet');
+      saveBtn.addEventListener('click',()=>{
+        if(saveExerciseSection(id,sec)){
+          saveBtn.textContent='✓ Saved';
+          saveStatus.textContent='Saved today';
+          if(typeof options.onSaved==='function') options.onSaved(id,sec);
+        }
+      });
+      action.append(saveBtn,saveStatus);
+      box.append(action);
+    }
+
     container.append(box);
   }
 }
@@ -329,6 +433,7 @@ function saveRecord(id, sharedCardio=null){
     if(v!=='' && v!=null && Number.isFinite(Number(v))) weights[ex]=Number(v);
   }
   const record={date,workout:id,cardio,weights};
+  if(id!=='cardio') record.savedSections=trackableSectionNames(id);
   const idx=state.history.findIndex(x=>x.date===date&&x.workout===id);
   if(idx>=0) state.history[idx]=record; else state.history.push(record);
 }
@@ -342,7 +447,8 @@ function showDayWorkout(day){
   clearApp(); const app=document.getElementById('app');
 
   const intro=el('div','hero day-hero');
-  intro.append(el('h2',null,'Exercise'),el('p',null,`${schedule.label} → Abs`));
+  const exerciseNames=schedule.workouts.filter(id=>id!=='cardio').map(id=>PLAN.find(w=>w.id===id)?.name).filter(Boolean);
+  intro.append(el('h2',null,'Exercise'),el('p',null,exerciseNames.join(' → ')));
   app.append(intro);
 
   const actions=el('div','actions');
@@ -479,7 +585,14 @@ function dayDisplaySections(schedule){
   ].filter(section=>section.ids.length);
 }
 function hasRecordForDateWorkout(date,wid){
-  return (state.history||[]).some(r=>r.date===date && r.workout===wid);
+  const rec=recordForDateWorkout(date,wid);
+  if(!rec) return false;
+  if(wid==='cardio') return true;
+
+  const required=trackableSectionNames(wid);
+  if(!required.length) return true;
+  if(!Array.isArray(rec.savedSections)) return true; // legacy full-workout save
+  return required.every(sec=>rec.savedSections.includes(sec));
 }
 function countCompletedDisplaySections(schedule,date=today()){
   if(!schedule) return {completed:0,total:0};
@@ -708,19 +821,13 @@ function showHome(){
 
     const exerciseIds=schedule.workouts.filter(id=>id!=='cardio');
     for(const id of exerciseIds){
-      appendExerciseSections(exerciseCard,id);
+      appendExerciseSections(exerciseCard,id,{
+        sectionSave:true,
+        onSaved:()=>{
+          updateHeaderProgress(schedule);
+        }
+      });
     }
-
-    const saveExercise=el('button','primary exercise-inline-save','Save Exercise');
-    saveExercise.type='button';
-    const exerciseStatus=el('div','exercise-inline-status',
-      exerciseIds.every(id=>hasRecordForDateWorkout(today(),id)) ? 'Saved today' : 'Not saved for today yet');
-    saveExercise.addEventListener('click',()=>{
-      saveDayWorkout(selectedDay);
-      updateHeaderProgress(schedule);
-      exerciseStatus.textContent='Saved today';
-    });
-    exerciseCard.append(saveExercise,exerciseStatus);
 
     const details=el('div','day-extra-meta');
     const lastDate=lastCompletedDayDate(schedule);
@@ -827,6 +934,7 @@ function saveToday(id){
     if(v!=='' && v!=null && Number.isFinite(Number(v))) weights[ex]=Number(v);
   }
   const record={date,workout:id,cardio,weights};
+  if(id!=='cardio') record.savedSections=trackableSectionNames(id);
   const idx=state.history.findIndex(x=>x.date===date&&x.workout===id);
   if(idx>=0) state.history[idx]=record; else state.history.push(record);
   state.history.sort((a,b)=>a.date.localeCompare(b.date));
@@ -911,12 +1019,21 @@ function showProgress(filter='all'){
   let anyExercise=false;
   for(const w of PLAN.filter(x=>x.id!=='cardio')){
     const recs=recsFor(w.id); if(!recs.length) continue;
-    anyExercise=true;
-    const i=recs.length-1, cur=recs[i], prev=i>0?recs[i-1]:null, pm=previousMonthRecord(recs,i);
-    exerciseCard.append(el('div','exercise-progress-title',w.name));
     const names=[...new Set(w.sections.flatMap(s=>s[1].map(e=>e[0])))];
+    let titleAdded=false;
+
     for(const ex of names){
-      const cv=cur.weights?.[ex]; if(cv==null) continue;
+      const exRecs=recs.filter(r=>r.weights?.[ex]!=null);
+      if(!exRecs.length) continue;
+
+      if(!titleAdded){
+        exerciseCard.append(el('div','exercise-progress-title',w.name));
+        titleAdded=true;
+        anyExercise=true;
+      }
+
+      const i=exRecs.length-1, cur=exRecs[i], prev=i>0?exRecs[i-1]:null, pm=previousMonthRecord(exRecs,i);
+      const cv=cur.weights?.[ex];
       const [dd,dc]=deltaText(cv,prev?.weights?.[ex]), [md,mc]=deltaText(cv,pm?.weights?.[ex]);
       const metric=el('div','metric'), left=el('div'), right=el('div');
       left.append(el('b',null,ex),el('div','note',`Current: ${cv} • Prior: ${prev?.weights?.[ex] ?? '—'} • Prior month: ${pm?.weights?.[ex] ?? '—'}`));
@@ -1046,7 +1163,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=43',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=44',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

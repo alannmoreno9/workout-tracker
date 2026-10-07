@@ -390,3 +390,20 @@ VERSION 43 MONDAY ABS REMOVAL
   Sleep, Body Weight, Cardio, Exercise.
 - Other weekdays continue to include Abs and remain 5-item days.
 - No other workout order, saved history, sleep, cardio, or progress behavior changed.
+
+
+VERSION 44 SECTION-LEVEL EXERCISE SAVING
+- Removed the single Save Exercise button from the main daily page.
+- Added one Save button under each Exercise section/muscle group.
+- Examples:
+  Wednesday: Save Back, Save Lower Back, Save Triceps, Save Abs.
+  Monday: Save Chest, Save Biceps, Save Forearms.
+- After saving a section, its button changes to "✓ Saved" and displays "Saved today".
+- If a saved section's weight is changed afterward, the section shows "Changes not saved" until saved again.
+- Partial workouts are now tracked correctly: saving one section does not mark the entire strength workout complete.
+- The daily completion counter keeps the same overall structure:
+  Sleep, Body Weight, Cardio, Abs when scheduled, and the main strength block.
+  The main strength block counts complete only after all of its sections are saved.
+- Older workout history remains compatible and is treated as a full-workout save.
+- Progress now finds the latest saved value per exercise so unfinished workout days do not hide prior exercise history.
+- Full-workout saves from the individual workout screens remain supported.
