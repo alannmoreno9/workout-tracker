@@ -193,6 +193,22 @@ function toast(msg){
 }
 function today(){ return new Date().toLocaleDateString('en-CA'); }
 function k(w,s,e){ return [w,s,e].join('||'); }
+// The same curl name in two Monday sections must retain independent history.
+function historyWeightKey(w,s,e){
+  if(w==='biceps' && (e==='Bell Curl' || e==='Bell Reverse Curl')) return s+'||'+e;
+  return e;
+}
+function historyExerciseLabel(key){
+  const parts=key.split('||');
+  return parts.length===2 ? parts[1]+' ('+sectionDisplayName('biceps',parts[0])+')' : key;
+}
+function retainedMondayWeights(id,date){
+  if(id!=='chest' && id!=='biceps') return {};
+  const w=PLAN.find(x=>x.id===id);
+  const active=new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(id,sec,ex))));
+  const old=recordForDateWorkout(date,id)?.weights||{};
+  return Object.fromEntries(Object.entries(old).filter(([key])=>!active.has(key)));
+}
 function el(tag, cls, text){
   const node = document.createElement(tag);
   if(cls) node.className = cls;
@@ -331,8 +347,9 @@ function saveExerciseSection(id,sec){
 
   for(const [ex] of section[1]){
     const v=getWeight(id,sec,ex);
-    if(v!=='' && v!=null && Number.isFinite(Number(v))) record.weights[ex]=Number(v);
-    else delete record.weights[ex];
+    const historyKey=historyWeightKey(id,sec,ex);
+    if(v!=='' && v!=null && Number.isFinite(Number(v))) record.weights[historyKey]=Number(v);
+    else delete record.weights[historyKey];
   }
 
   if(!record.savedSections.includes(sec)) record.savedSections.push(sec);
@@ -424,13 +441,13 @@ function buildSharedCardioRecord(){
 function saveRecord(id, sharedCardio=null){
   const w=PLAN.find(x=>x.id===id);
   if(!w) return;
-  const date=today(), weights={};
+  const date=today(), weights=retainedMondayWeights(id,date);
   const cardio=id==='cardio'
     ? buildSharedCardioRecord()
     : (sharedCardio ? {...sharedCardio} : {});
   for(const [sec,exs] of w.sections) for(const [ex] of exs){
     const v=getWeight(id,sec,ex);
-    if(v!=='' && v!=null && Number.isFinite(Number(v))) weights[ex]=Number(v);
+    if(v!=='' && v!=null && Number.isFinite(Number(v))) weights[historyWeightKey(id,sec,ex)]=Number(v);
   }
   const record={date,workout:id,cardio,weights};
   if(id!=='cardio') record.savedSections=trackableSectionNames(id);
@@ -927,11 +944,11 @@ function clearChecks(id){
   persist('Checks cleared'); showWorkout(id);
 }
 function saveToday(id){
-  const w=PLAN.find(x=>x.id===id), date=today(), weights={}, cardio={};
+  const w=PLAN.find(x=>x.id===id), date=today(), weights=retainedMondayWeights(id,date), cardio={};
   for(const [name] of w.cardio){ const v=getCardioMinutes(id,name); if(v!==''&&v!=null&&Number.isFinite(Number(v))) cardio[name]=Number(v); }
   for(const [sec,exs] of w.sections) for(const [ex] of exs){
     const v=getWeight(id,sec,ex);
-    if(v!=='' && v!=null && Number.isFinite(Number(v))) weights[ex]=Number(v);
+    if(v!=='' && v!=null && Number.isFinite(Number(v))) weights[historyWeightKey(id,sec,ex)]=Number(v);
   }
   const record={date,workout:id,cardio,weights};
   if(id!=='cardio') record.savedSections=trackableSectionNames(id);
@@ -1019,7 +1036,12 @@ function showProgress(filter='all'){
   let anyExercise=false;
   for(const w of PLAN.filter(x=>x.id!=='cardio')){
     const recs=recsFor(w.id); if(!recs.length) continue;
-    const names=[...new Set(w.sections.flatMap(s=>s[1].map(e=>e[0])))];
+    const activeNames=[...new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(w.id,sec,ex))))];
+    const activeSet=new Set(activeNames);
+    // Retired Monday exercises remain visible in Progress, but not in daily inputs.
+    const retiredNames=['chest','biceps'].includes(w.id)
+      ? [...new Set(recs.flatMap(r=>Object.keys(r.weights||{})))].filter(ex=>!activeSet.has(ex)) : [];
+    const names=[...activeNames,...retiredNames];
     let titleAdded=false;
 
     for(const ex of names){
@@ -1036,7 +1058,7 @@ function showProgress(filter='all'){
       const cv=cur.weights?.[ex];
       const [dd,dc]=deltaText(cv,prev?.weights?.[ex]), [md,mc]=deltaText(cv,pm?.weights?.[ex]);
       const metric=el('div','metric'), left=el('div'), right=el('div');
-      left.append(el('b',null,ex),el('div','note',`Current: ${cv} • Prior: ${prev?.weights?.[ex] ?? '—'} • Prior month: ${pm?.weights?.[ex] ?? '—'}`));
+      left.append(el('b',null,historyExerciseLabel(ex)+(activeSet.has(ex)?'':' (Previous gym)')),el('div','note',`Current: ${cv} • Prior: ${prev?.weights?.[ex] ?? '—'} • Prior month: ${pm?.weights?.[ex] ?? '—'}`));
       right.append(el('div','delta '+dc,'D/D '+dd),el('div',null,''),el('div','delta '+mc,'M/M '+md));
       metric.append(left,right); exerciseCard.append(metric);
     }
@@ -1163,7 +1185,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=44',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=45',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

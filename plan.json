@@ -109,43 +109,35 @@
         "BICEPS 3 x (3 x 12)",
         [
           [
-            "Life Fitness Biceps Curl",
-            100
+            "Bell Curl",
+            null
           ],
           [
-            "Hammer Strength Biceps Curl",
-            90
+            "Bell Reverse Curl",
+            null
           ],
           [
-            "Nitroeve Biceps Curl",
-            90
+            "Bell Hammer Curl",
+            null
           ],
           [
-            "Nitroeve Preacher Curl",
-            90
+            "Cable Curl",
+            null
           ],
           [
-            "Matrix Arm Curl",
-            70
+            "Cable Reverse Curl",
+            null
           ],
           [
-            "Curl Hammer (Bell)",
-            27.5
+            "Cable Rope Curl",
+            null
           ],
           [
-            "Curl (Bell)",
-            32.5
+            "Machine Curl",
+            null
           ],
           [
-            "Curl (Bar)",
-            60
-          ],
-          [
-            "Curl Reverse (Bar)",
-            40
-          ],
-          [
-            "Life Fitness Biceps Curl (Plate)",
+            "Machine Reverse Curl",
             null
           ]
         ]
@@ -154,19 +146,19 @@
         "FOREARMS 1 x (3 x 12)",
         [
           [
-            "Bar Curls",
-            70
+            "Bell Curl",
+            null
           ],
           [
-            "Bell Curls",
-            25
+            "Bell Reverse Curl",
+            null
           ],
           [
-            "Bell Twists",
-            25
+            "Bell Twist",
+            null
           ],
           [
-            "Hand Grips",
+            "Bell Grip Squeeze",
             null
           ]
         ]
@@ -195,63 +187,39 @@
         "CHEST 3 x (3 x 12)",
         [
           [
-            "Life Fitness Chest Press",
-            100
-          ],
-          [
-            "Hammer Strength Decline Press",
-            60
-          ],
-          [
-            "Hammer Strength Incline Press",
-            50
-          ],
-          [
-            "Nitroevo Incline Press",
-            80
-          ],
-          [
-            "Hammer Strength Pectoral Fly",
-            100
-          ],
-          [
-            "Life Fitness Pectoral Fly",
-            130
-          ],
-          [
-            "Incline Press (Plate)",
-            70
-          ],
-          [
-            "Press (Plate)",
+            "Bell Press",
             null
           ],
           [
-            "Decline Press (Plate)",
-            90
-          ],
-          [
-            "Incline Press (Bar)",
-            50
-          ],
-          [
-            "Press (Bar)",
-            50
-          ],
-          [
-            "Decline Press (Bar)",
+            "Bell Incline Press",
             null
           ],
           [
-            "Incline Press (Bell)",
+            "Cable Fly",
             null
           ],
           [
-            "Press (Bell)",
+            "Cable Incline Fly",
             null
           ],
           [
-            "Decline Press (Bell)",
+            "Cable Decline Fly",
+            null
+          ],
+          [
+            "Machine Fly",
+            null
+          ],
+          [
+            "Machine Incline Fly",
+            null
+          ],
+          [
+            "Machine Decline Fly",
+            null
+          ],
+          [
+            "Machine Press",
             null
           ]
         ]
@@ -281,7 +249,7 @@
         []
       ],
       [
-        "TEST BOOSTER - BE A MAN\u2757",
+        "TEST BOOSTER - BE A MAN❗",
         [
           [
             "Life Fitness Seated Leg Press",
@@ -298,7 +266,7 @@
         ]
       ],
       [
-        "BUTT - NO SAGGING\u2757",
+        "BUTT - NO SAGGING❗",
         [
           [
             "Life Fitness Hip Adduction",
@@ -319,7 +287,7 @@
         ]
       ],
       [
-        "LEGS - NO TOP HEAVY\u2757",
+        "LEGS - NO TOP HEAVY❗",
         [
           [
             "Life Fitness Leg Extension",
@@ -336,7 +304,7 @@
         ]
       ],
       [
-        "CALFS - NO CHICKEN LEGS\u2757",
+        "CALFS - NO CHICKEN LEGS❗",
         [
           [
             "Life Fitness Calf Extension",

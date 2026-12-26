@@ -407,3 +407,10 @@ VERSION 44 SECTION-LEVEL EXERCISE SAVING
 - Older workout history remains compatible and is treated as a full-workout save.
 - Progress now finds the latest saved value per exercise so unfinished workout days do not hide prior exercise history.
 - Full-workout saves from the individual workout screens remain supported.
+
+VERSION 45 NEW GYM MONDAY PLAN
+- Replaced Monday's Chest (9), Biceps (8), and Forearms (4) exercises with the supplied list, in the supplied order. New weights start blank.
+- Preserved separate section saves and Monday's no-Abs schedule.
+- Bell Curl and Bell Reverse Curl have separate history keys for Biceps and Forearms, so their values cannot overwrite each other.
+- Historical Monday exercises remain in Progress, labeled Previous gym, and existing saved data and storage key are retained.
+- No changes to the other workout plans.
