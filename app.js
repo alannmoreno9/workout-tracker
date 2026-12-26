@@ -16,6 +16,13 @@ let weekendMakeupDay = null;
 
 const DAY_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MAKEUP_LABELS = {
+  1: 'Chest + Biceps + Forearms',
+  2: 'Legs + Calf + Abs',
+  3: 'Back + Low Back + Triceps',
+  4: 'Legs + Calf + Abs',
+  5: 'Shoulders + Traps + Abs'
+};
 const WEEKDAY_PLANS = {
   1: {label:'Chest + Biceps', workouts:['cardio','chest','biceps']},
   2: {label:'Legs', workouts:['cardio','legs','abs_tue']},
@@ -801,7 +808,7 @@ function showHome(){
     makeup.append(el('b',null,'Choose a make-up workout'));
     const makeupGrid=el('div','makeup-grid');
     for(let d=1; d<=5; d++){
-      const b=el('button','secondary makeup-btn',`${DAY_LABELS[d]} • ${WEEKDAY_PLANS[d].label}`);
+      const b=el('button','secondary makeup-btn',`${DAY_LABELS[d]}: ${MAKEUP_LABELS[d]}`);
       b.type='button';
       b.addEventListener('click',()=>{ weekendMakeupDay=d; showHome(); });
       makeupGrid.append(b);
@@ -1212,7 +1219,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=51',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=53',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

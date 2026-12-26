@@ -451,3 +451,11 @@ VERSION 51 DAY-SPECIFIC ABS AND HEADER FIXES
 - New routine IDs keep each day independent; new weight inputs start blank. The old Abs routine is archived in Progress and Data, retaining all old records and storage keys.
 - Monday and Wednesday completion totals are 4; Tuesday, Thursday and Friday totals are 5.
 - Wednesday Save Low Back label; Friday green TRAPS 2 x (3 x 12) header. Existing internal keys retained.
+
+VERSION 52 WEEKEND MAKE-UP LABELS
+- Saturday and Sunday selectors show full weekday names and all scheduled muscle groups.
+- Workout selection, saving, exercise plans, tips and history are unchanged.
+
+VERSION 53 COMPACT WEEKEND LABELS
+- Saturday and Sunday makeup buttons use Mon, Tue, Wed, Thu, Fri; full muscle group labels unchanged.
+- No changes to workout plans, saving, or history.
