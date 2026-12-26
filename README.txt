@@ -428,3 +428,10 @@ VERSION 47 NEW GYM FRIDAY PLAN
 - Historical full Shoulder saves remain complete; partial old Shoulder saves do not count as full.
 - Preserved all other workout plans and the existing local storage key.
 - Included the previously omitted 512px icon referenced by the service worker and manifest, using the existing icon design.
+
+VERSION 48 NEW GYM TUESDAY AND THURSDAY PLAN
+- Replaced the shared Legs workout with seven supplied Legs exercises and two Calf exercises, in the supplied order.
+- Retained the existing Legs prescription heading; separate Save Legs and Save Calf buttons, followed by unchanged Abs.
+- New exercise weights start blank. Previous gym leg history remains visible in Progress and survives same-day full-workout resaves.
+- Legacy completed leg and calf sections remain compatible; incomplete legacy leg sections do not count as a full Legs save.
+- Other workout plans, local storage key, and daily completion counter unchanged.

@@ -246,81 +246,47 @@
     "sections": [
       [
         "LEGS 4 x (3 x 12)",
-        []
-      ],
-      [
-        "TEST BOOSTER - BE A MAN❗",
         [
           [
-            "Life Fitness Seated Leg Press",
-            130
+            "Bell Squat",
+            null
           ],
           [
-            "Hammer Strength Leg Press (Plate)",
-            135
+            "Bell Lunge",
+            null
           ],
           [
-            "Hammer Strength Linear Hack Press (Plate)",
-            45
+            "Bar Squat",
+            null
+          ],
+          [
+            "Bar Lunge",
+            null
+          ],
+          [
+            "Machine Press",
+            null
+          ],
+          [
+            "Machine Leg Curl",
+            null
+          ],
+          [
+            "Machine Leg Extension",
+            null
           ]
         ]
       ],
       [
-        "BUTT - NO SAGGING❗",
+        "CALF",
         [
           [
-            "Life Fitness Hip Adduction",
-            200
+            "Bar Raise",
+            null
           ],
           [
-            "Life Fitness Hip Abduction",
-            200
-          ],
-          [
-            "Life Fitness Glute",
-            100
-          ],
-          [
-            "Booty Builder",
-            45
-          ]
-        ]
-      ],
-      [
-        "LEGS - NO TOP HEAVY❗",
-        [
-          [
-            "Life Fitness Leg Extension",
-            120
-          ],
-          [
-            "Life Fitness Leg Curl",
-            110
-          ],
-          [
-            "Life Fitness Seated Leg Curl",
-            100
-          ]
-        ]
-      ],
-      [
-        "CALFS - NO CHICKEN LEGS❗",
-        [
-          [
-            "Life Fitness Calf Extension",
-            180
-          ],
-          [
-            "Life Fitness Seated Leg Press - Calf Presses",
-            130
-          ],
-          [
-            "Hammer Strength Calf Raise (Plate)",
-            55
-          ],
-          [
-            "Hammer Strength Leg Press (Plate) Calf Press",
-            130
+            "Machine Raise",
+            null
           ]
         ]
       ]

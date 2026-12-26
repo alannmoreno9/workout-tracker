@@ -203,7 +203,7 @@ function historyExerciseLabel(key){
   return parts.length===2 ? parts[1]+' ('+sectionDisplayName('biceps',parts[0])+')' : key;
 }
 function retainedPreviousGymWeights(id,date){
-  if(!['chest','biceps','back','triceps','shoulders','traps'].includes(id)) return {};
+  if(!['chest','biceps','back','triceps','shoulders','traps','legs'].includes(id)) return {};
   const w=PLAN.find(x=>x.id===id);
   const active=new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(id,sec,ex))));
   const old=recordForDateWorkout(date,id)?.weights||{};
@@ -315,6 +315,8 @@ function sectionDisplayName(id,sec){
     'back||LOW BACK 1 x (3 x 12)':'Lower Back',
     'triceps||TRICEPS 3 x (3 x 6)':'Triceps',
     'traps||TRAPS':'Traps',
+    'legs||LEGS 4 x (3 x 12)':'Legs',
+    'legs||CALF':'Calf',
     'legs||TEST BOOSTER - BE A MAN❗':'Leg Presses',
     'legs||BUTT - NO SAGGING❗':'Glutes',
     'legs||LEGS - NO TOP HEAVY❗':'Legs',
@@ -335,6 +337,12 @@ function sectionSavedForDate(date,id,sec){
   if(!Array.isArray(rec.savedSections)) return true; // legacy full-workout save
   if(id==='shoulders' && sec==='SHOULDERS 3 x (3 x 12)' &&
       ['PRESSES','LIFTS','FLYS'].every(s=>rec.savedSections.includes(s))) return true;
+  // Preserve completion of old leg groups without counting partial leg saves as full.
+  if(id==='legs'){
+    if(sec==='LEGS 4 x (3 x 12)' &&
+        ['TEST BOOSTER - BE A MAN❗','BUTT - NO SAGGING❗','LEGS - NO TOP HEAVY❗'].every(s=>rec.savedSections.includes(s))) return true;
+    if(sec==='CALF' && rec.savedSections.includes('CALFS - NO CHICKEN LEGS❗')) return true;
+  }
   return rec.savedSections.includes(sec);
 }
 function saveExerciseSection(id,sec){
@@ -1052,7 +1060,7 @@ function showProgress(filter='all'){
     const activeNames=[...new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(w.id,sec,ex))))];
     const activeSet=new Set(activeNames);
     // Retired new-gym exercises remain visible in Progress, but not in daily inputs.
-    const retiredNames=['chest','biceps','back','triceps','shoulders','traps'].includes(w.id)
+    const retiredNames=['chest','biceps','back','triceps','shoulders','traps','legs'].includes(w.id)
       ? [...new Set(recs.flatMap(r=>Object.keys(r.weights||{})))].filter(ex=>!activeSet.has(ex)) : [];
     const names=[...activeNames,...retiredNames];
     let titleAdded=false;
@@ -1198,7 +1206,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=47',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=48',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }
