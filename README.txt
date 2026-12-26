@@ -439,3 +439,8 @@ VERSION 48 NEW GYM TUESDAY AND THURSDAY PLAN
 VERSION 49 CALF HEADING
 - Display Calf 1 x (3 x 12) in the standard green heading on daily and individual workout screens.
 - Internal section key remains CALF; existing weights, saved sections, and history are unchanged.
+
+
+VERSION 50 CALF HEADER CAPITALIZATION
+- Display CALF 1 x (3 x 12) on daily and individual workout screens.
+- Save Calf button and internal section key remain unchanged.

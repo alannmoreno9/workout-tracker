@@ -388,7 +388,7 @@ function appendExerciseSections(container,id,options={}){
   const useSectionSave=!!options.sectionSave;
 
   for(const [sec,exs] of w.sections){
-    const heading=(id==='legs' && sec==='CALF') ? 'Calf 1 x (3 x 12)' : sec;
+    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : sec;
     const box=sectionBox(heading, heading.includes(' x (') ? '' : 'subsection');
 
     let saveBtn=null;
@@ -930,7 +930,7 @@ function showWorkout(id){
   actions.append(clear,save); app.append(actions);
 
   for(const [sec,exs] of w.sections){
-    const heading=(id==='legs' && sec==='CALF') ? 'Calf 1 x (3 x 12)' : sec;
+    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : sec;
     const box=sectionBox(heading, heading.includes(' x (') ? '' : 'subsection');
     for(const [ex] of exs){
       const key=k(id,sec,ex);
@@ -1208,7 +1208,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=49',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=50',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }
