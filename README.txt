@@ -459,3 +459,7 @@ VERSION 52 WEEKEND MAKE-UP LABELS
 VERSION 53 COMPACT WEEKEND LABELS
 - Saturday and Sunday makeup buttons use Mon, Tue, Wed, Thu, Fri; full muscle group labels unchanged.
 - No changes to workout plans, saving, or history.
+
+VERSION 54 NAVY EXERCISE HEADERS
+- All green muscle-group exercise headers now use the same navy blue as the main app header on daily and individual workout screens.
+- All Save buttons remain green. Other section styles, workout plans, saving and history are unchanged.
