@@ -420,3 +420,11 @@ VERSION 46 NEW GYM WEDNESDAY PLAN
 - Abs remains unchanged and last. Separate section saves and completion tracking remain intact.
 - Previous Wednesday exercise history remains visible in Progress, labeled Previous gym. Full-workout resaves retain retired exercise values, as for Monday.
 - Existing storage key and all other workout plans retained.
+
+VERSION 47 NEW GYM FRIDAY PLAN
+- Replaced Friday Shoulders (6) and Traps (4) with the supplied names and order.
+- Consolidated Shoulder subsections into one Save Shoulders section; Save Traps and Save Abs remain independent.
+- New movements start blank. Manually entered values for unchanged shoulder movement names carry over, and retired exercise history remains visible in Progress.
+- Historical full Shoulder saves remain complete; partial old Shoulder saves do not count as full.
+- Preserved all other workout plans and the existing local storage key.
+- Included the previously omitted 512px icon referenced by the service worker and manifest, using the existing icon design.

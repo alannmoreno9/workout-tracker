@@ -203,7 +203,7 @@ function historyExerciseLabel(key){
   return parts.length===2 ? parts[1]+' ('+sectionDisplayName('biceps',parts[0])+')' : key;
 }
 function retainedPreviousGymWeights(id,date){
-  if(!['chest','biceps','back','triceps'].includes(id)) return {};
+  if(!['chest','biceps','back','triceps','shoulders','traps'].includes(id)) return {};
   const w=PLAN.find(x=>x.id===id);
   const active=new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(id,sec,ex))));
   const old=recordForDateWorkout(date,id)?.weights||{};
@@ -239,8 +239,18 @@ function defaultWeight(wid, sec, ex){
 }
 function getWeight(wid, sec, ex){
   const key = k(wid,sec,ex);
-  return Object.prototype.hasOwnProperty.call(state.current,key)
-    ? state.current[key] : defaultWeight(wid,sec,ex);
+  if(Object.prototype.hasOwnProperty.call(state.current,key)) return state.current[key];
+  // Keep manually entered values for identical shoulder movements moved into the combined section.
+  if(wid==='shoulders' && sec==='SHOULDERS 3 x (3 x 12)'){
+    const previousSection=({'Bell Press':'PRESSES','Bar Press':'PRESSES','Bell Fly':'FLYS'})[ex];
+    if(previousSection){
+      const oldKey=k(wid,previousSection,ex);
+      if(Object.prototype.hasOwnProperty.call(state.current,oldKey)) return state.current[oldKey];
+      const saved=recordForDateWorkout(today(),wid)?.weights?.[ex];
+      if(saved!=null) return saved;
+    }
+  }
+  return defaultWeight(wid,sec,ex);
 }
 function setWeight(key, value){
   if(value==='') state.current[key]='';
@@ -309,6 +319,7 @@ function sectionDisplayName(id,sec){
     'legs||BUTT - NO SAGGING❗':'Glutes',
     'legs||LEGS - NO TOP HEAVY❗':'Legs',
     'legs||CALFS - NO CHICKEN LEGS❗':'Calves',
+    'shoulders||SHOULDERS 3 x (3 x 12)':'Shoulders',
     'shoulders||PRESSES':'Presses',
     'shoulders||LIFTS':'Lifts',
     'shoulders||FLYS':'Flys'
@@ -322,6 +333,8 @@ function sectionSavedForDate(date,id,sec){
   const rec=recordForDateWorkout(date,id);
   if(!rec) return false;
   if(!Array.isArray(rec.savedSections)) return true; // legacy full-workout save
+  if(id==='shoulders' && sec==='SHOULDERS 3 x (3 x 12)' &&
+      ['PRESSES','LIFTS','FLYS'].every(s=>rec.savedSections.includes(s))) return true;
   return rec.savedSections.includes(sec);
 }
 function saveExerciseSection(id,sec){
@@ -609,7 +622,7 @@ function hasRecordForDateWorkout(date,wid){
   const required=trackableSectionNames(wid);
   if(!required.length) return true;
   if(!Array.isArray(rec.savedSections)) return true; // legacy full-workout save
-  return required.every(sec=>rec.savedSections.includes(sec));
+  return required.every(sec=>sectionSavedForDate(date,wid,sec));
 }
 function countCompletedDisplaySections(schedule,date=today()){
   if(!schedule) return {completed:0,total:0};
@@ -1038,8 +1051,8 @@ function showProgress(filter='all'){
     const recs=recsFor(w.id); if(!recs.length) continue;
     const activeNames=[...new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(w.id,sec,ex))))];
     const activeSet=new Set(activeNames);
-    // Retired Monday and Wednesday exercises remain visible in Progress, but not in daily inputs.
-    const retiredNames=['chest','biceps','back','triceps'].includes(w.id)
+    // Retired new-gym exercises remain visible in Progress, but not in daily inputs.
+    const retiredNames=['chest','biceps','back','triceps','shoulders','traps'].includes(w.id)
       ? [...new Set(recs.flatMap(r=>Object.keys(r.weights||{})))].filter(ex=>!activeSet.has(ex)) : [];
     const names=[...activeNames,...retiredNames];
     let titleAdded=false;
@@ -1185,7 +1198,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=46',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=47',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

@@ -346,68 +346,30 @@
     "sections": [
       [
         "SHOULDERS 3 x (3 x 12)",
-        []
-      ],
-      [
-        "PRESSES",
         [
           [
-            "Life Fitness Shoulder Press",
-            60
-          ],
-          [
-            "Nitroevo Overhead Press",
-            100
-          ],
-          [
-            "Matrix Converging Shoulder Press",
-            70
-          ],
-          [
             "Bell Press",
-            50
+            null
+          ],
+          [
+            "Bell Fly",
+            null
           ],
           [
             "Bar Press",
             null
-          ]
-        ]
-      ],
-      [
-        "LIFTS",
-        [
-          [
-            "Life Fitness Lateral Raise",
-            80
           ],
           [
-            "Nitroevo Lateral Raise",
-            80
+            "Cable Press",
+            null
           ],
           [
-            "Bar Raise",
-            40
+            "Cable Fly",
+            null
           ],
           [
-            "Bell Raise",
-            20
-          ],
-          [
-            "Cable Raise",
-            20
-          ]
-        ]
-      ],
-      [
-        "FLYS",
-        [
-          [
-            "Life Fitness Rear Deltoid Fly",
-            115
-          ],
-          [
-            "Bell Fly",
-            20
+            "Machine Press",
+            null
           ]
         ]
       ]
@@ -435,15 +397,19 @@
         "TRAPS",
         [
           [
-            "Bar Shrugs",
+            "Bell Shrug",
             null
           ],
           [
-            "Dumbbell Shrugs",
+            "Bell Raise",
             null
           ],
           [
-            "Cable Shrugs",
+            "Bar Shrug",
+            null
+          ],
+          [
+            "Bar Raise",
             null
           ]
         ]
