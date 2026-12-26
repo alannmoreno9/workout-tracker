@@ -435,3 +435,7 @@ VERSION 48 NEW GYM TUESDAY AND THURSDAY PLAN
 - New exercise weights start blank. Previous gym leg history remains visible in Progress and survives same-day full-workout resaves.
 - Legacy completed leg and calf sections remain compatible; incomplete legacy leg sections do not count as a full Legs save.
 - Other workout plans, local storage key, and daily completion counter unchanged.
+
+VERSION 49 CALF HEADING
+- Display Calf 1 x (3 x 12) in the standard green heading on daily and individual workout screens.
+- Internal section key remains CALF; existing weights, saved sections, and history are unchanged.
