@@ -18,9 +18,9 @@ const DAY_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MAKEUP_LABELS = {
   1: 'Chest + Biceps + Forearms',
-  2: 'Legs + Calf + Abs',
+  2: 'Legs + Calves + Abs',
   3: 'Back + Low Back + Triceps',
-  4: 'Legs + Calf + Abs',
+  4: 'Legs + Calves + Abs',
   5: 'Shoulders + Traps + Abs'
 };
 const WEEKDAY_PLANS = {
@@ -325,7 +325,7 @@ function sectionDisplayName(id,sec){
     'triceps||TRICEPS 3 x (3 x 6)':'Triceps',
     'traps||TRAPS':'Traps',
     'legs||LEGS 4 x (3 x 12)':'Legs',
-    'legs||CALF':'Calf',
+    'legs||CALF':'Calves',
     'legs||TEST BOOSTER - BE A MAN❗':'Leg Presses',
     'legs||BUTT - NO SAGGING❗':'Glutes',
     'legs||LEGS - NO TOP HEAVY❗':'Legs',
@@ -397,7 +397,7 @@ function appendExerciseSections(container,id,options={}){
   const useSectionSave=!!options.sectionSave;
 
   for(const [sec,exs] of w.sections){
-    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : (id==='traps' && sec==='TRAPS') ? 'TRAPS 2 x (3 x 12)' : sec;
+    const heading=(id==='legs' && sec==='CALF') ? 'CALVES 1 x (3 x 12)' : (id==='traps' && sec==='TRAPS') ? 'TRAPS 2 x (3 x 12)' : sec;
     const box=sectionBox(heading, heading.includes(' x (') ? 'exercise-header' : 'subsection');
 
     let saveBtn=null;
@@ -941,7 +941,7 @@ function showWorkout(id){
   actions.append(clear,save); app.append(actions);
 
   for(const [sec,exs] of w.sections){
-    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : (id==='traps' && sec==='TRAPS') ? 'TRAPS 2 x (3 x 12)' : sec;
+    const heading=(id==='legs' && sec==='CALF') ? 'CALVES 1 x (3 x 12)' : (id==='traps' && sec==='TRAPS') ? 'TRAPS 2 x (3 x 12)' : sec;
     const box=sectionBox(heading, heading.includes(' x (') ? 'exercise-header' : 'subsection');
     for(const [ex] of exs){
       const key=k(id,sec,ex);
@@ -1219,7 +1219,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=54',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=55',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

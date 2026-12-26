@@ -463,3 +463,8 @@ VERSION 53 COMPACT WEEKEND LABELS
 VERSION 54 NAVY EXERCISE HEADERS
 - All green muscle-group exercise headers now use the same navy blue as the main app header on daily and individual workout screens.
 - All Save buttons remain green. Other section styles, workout plans, saving and history are unchanged.
+
+VERSION 55 CALVES DISPLAY LABELS
+- Tuesday and Thursday exercise heading now says CALVES 1 x (3 x 12), with Save Calves.
+- Saturday and Sunday make-up selectors use Tue: Legs + Calves + Abs and Thu: Legs + Calves + Abs.
+- The internal CALF key, prior saved data, exercise names and layout remain unchanged.
