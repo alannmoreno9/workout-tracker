@@ -444,3 +444,10 @@ VERSION 49 CALF HEADING
 VERSION 50 CALF HEADER CAPITALIZATION
 - Display CALF 1 x (3 x 12) on daily and individual workout screens.
 - Save Calf button and internal section key remain unchanged.
+
+VERSION 51 DAY-SPECIFIC ABS AND HEADER FIXES
+- Abs is scheduled only on Tuesday, Thursday and Friday; weekend makeup uses the selected weekday routine.
+- Tuesday: Cable Crunch, Decline Situp. Thursday: Hanging Leg Raise, Decline Leg Raise. Friday: Cable Oblique, Leg Raise Oblique. Abs stays last with its own Save Abs button.
+- New routine IDs keep each day independent; new weight inputs start blank. The old Abs routine is archived in Progress and Data, retaining all old records and storage keys.
+- Monday and Wednesday completion totals are 4; Tuesday, Thursday and Friday totals are 5.
+- Wednesday Save Low Back label; Friday green TRAPS 2 x (3 x 12) header. Existing internal keys retained.

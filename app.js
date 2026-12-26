@@ -18,10 +18,10 @@ const DAY_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const WEEKDAY_PLANS = {
   1: {label:'Chest + Biceps', workouts:['cardio','chest','biceps']},
-  2: {label:'Legs', workouts:['cardio','legs','abs']},
-  3: {label:'Back + Triceps', workouts:['cardio','back','triceps','abs']},
-  4: {label:'Legs', workouts:['cardio','legs','abs']},
-  5: {label:'Shoulders + Traps', workouts:['cardio','shoulders','traps','abs']}
+  2: {label:'Legs', workouts:['cardio','legs','abs_tue']},
+  3: {label:'Back + Triceps', workouts:['cardio','back','triceps']},
+  4: {label:'Legs', workouts:['cardio','legs','abs_thu']},
+  5: {label:'Shoulders + Traps', workouts:['cardio','shoulders','traps','abs_fri']}
 };
 
 const MUSCLE_TIPS = {
@@ -305,14 +305,16 @@ function trackableSectionNames(id){
   const w=PLAN.find(x=>x.id===id);
   return w ? w.sections.filter(([,exs])=>exs.length).map(([sec])=>sec) : [];
 }
+function isAbsWorkout(id){ return ['abs','abs_tue','abs_thu','abs_fri'].includes(id); }
 function sectionDisplayName(id,sec){
+  if(isAbsWorkout(id)) return 'Abs';
   const labels={
     'abs||ABS 1 x (3 x 12)':'Abs',
     'biceps||BICEPS 3 x (3 x 12)':'Biceps',
     'biceps||FOREARMS 1 x (3 x 12)':'Forearms',
     'chest||CHEST 3 x (3 x 12)':'Chest',
     'back||BACK 3 x (3 x 12)':'Back',
-    'back||LOW BACK 1 x (3 x 12)':'Lower Back',
+    'back||LOW BACK 1 x (3 x 12)':'Low Back',
     'triceps||TRICEPS 3 x (3 x 6)':'Triceps',
     'traps||TRAPS':'Traps',
     'legs||LEGS 4 x (3 x 12)':'Legs',
@@ -388,7 +390,7 @@ function appendExerciseSections(container,id,options={}){
   const useSectionSave=!!options.sectionSave;
 
   for(const [sec,exs] of w.sections){
-    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : sec;
+    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : (id==='traps' && sec==='TRAPS') ? 'TRAPS 2 x (3 x 12)' : sec;
     const box=sectionBox(heading, heading.includes(' x (') ? '' : 'subsection');
 
     let saveBtn=null;
@@ -508,7 +510,7 @@ function showDayWorkout(day){
   const note=el('p','note');
   note.append('Changing yellow fields updates your working values only. ');
   const strong=el('b',null,'Save Today');
-  note.append(strong,' stores your Abs and strength workout for today.');
+  note.append(strong,' stores your scheduled exercise workout for today.');
   app.append(note);
   window.scrollTo(0,0);
 }
@@ -619,8 +621,8 @@ function dayDisplaySections(schedule){
   if(!schedule) return [];
   return [
     {label:'Cardio', ids:['cardio']},
-    {label:'Abs', ids:['abs']},
-    {label:schedule.label, ids:schedule.workouts.filter(id=>!['cardio','abs'].includes(id))}
+    {label:schedule.label, ids:schedule.workouts.filter(id=>id!=='cardio' && !isAbsWorkout(id))},
+    {label:'Abs', ids:schedule.workouts.filter(isAbsWorkout)}
   ].filter(section=>section.ids.length);
 }
 function hasRecordForDateWorkout(date,wid){
@@ -643,12 +645,13 @@ function countCompletedDisplaySections(schedule,date=today()){
   if((state.bodyWeightHistory||[]).some(r=>r.date===date)) completed++;
   if(hasRecordForDateWorkout(date,'cardio')) completed++;
 
-  if(schedule.workouts.includes('abs')){
+  const absIds=schedule.workouts.filter(isAbsWorkout);
+  if(absIds.length){
     total++;
-    if(hasRecordForDateWorkout(date,'abs')) completed++;
+    if(absIds.every(id=>hasRecordForDateWorkout(date,id))) completed++;
   }
 
-  const mainIds=schedule.workouts.filter(id=>!['cardio','abs'].includes(id));
+  const mainIds=schedule.workouts.filter(id=>id!=='cardio' && !isAbsWorkout(id));
   if(mainIds.length){
     total++;
     if(mainIds.every(id=>hasRecordForDateWorkout(date,id))) completed++;
@@ -661,7 +664,8 @@ function lastCompletedDayDate(schedule){
   const exerciseIds=schedule.workouts.filter(id=>id!=='cardio');
   const dates=[...new Set((state.history||[]).map(r=>r.date))].sort((a,b)=>b.localeCompare(a));
   for(const date of dates){
-    if(exerciseIds.every(id=>hasRecordForDateWorkout(date,id))) return date;
+    if(exerciseIds.every(id=>hasRecordForDateWorkout(date,id) ||
+      (date<today() && isAbsWorkout(id) && hasRecordForDateWorkout(date,'abs')))) return date;
   }
   return '';
 }
@@ -884,7 +888,7 @@ function showHome(){
   const summary=el('summary',null,'All individual workouts');
   allToggle.append(summary);
   const allGrid=el('div','grid all-grid');
-  for(const w of PLAN){
+  for(const w of PLAN.filter(w=>!w.archived)){
     const b=el('button','card workout-btn');
     b.type='button';
     b.append(el('b',null,w.name),el('small',null,'Open workout'));
@@ -930,7 +934,7 @@ function showWorkout(id){
   actions.append(clear,save); app.append(actions);
 
   for(const [sec,exs] of w.sections){
-    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : sec;
+    const heading=(id==='legs' && sec==='CALF') ? 'CALF 1 x (3 x 12)' : (id==='traps' && sec==='TRAPS') ? 'TRAPS 2 x (3 x 12)' : sec;
     const box=sectionBox(heading, heading.includes(' x (') ? '' : 'subsection');
     for(const [ex] of exs){
       const key=k(id,sec,ex);
@@ -1208,7 +1212,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=50',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=51',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }

@@ -1,7 +1,7 @@
 [
   {
     "id": "abs",
-    "name": "Abs",
+    "name": "Abs (Previous routine)",
     "cardio": [
       [
         "Run",
@@ -59,6 +59,106 @@
           [
             "Laying Leg Raise",
             12
+          ]
+        ]
+      ]
+    ],
+    "archived": true
+  },
+  {
+    "id": "abs_tue",
+    "name": "Abs (Tuesday)",
+    "cardio": [
+      [
+        "Run",
+        "10 min"
+      ],
+      [
+        "Stairs",
+        "0 min"
+      ],
+      [
+        "Walk",
+        "5 min"
+      ]
+    ],
+    "sections": [
+      [
+        "ABS 1 x (3 x 12)",
+        [
+          [
+            "Cable Crunch",
+            null
+          ],
+          [
+            "Decline Situp",
+            null
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "abs_thu",
+    "name": "Abs (Thursday)",
+    "cardio": [
+      [
+        "Run",
+        "10 min"
+      ],
+      [
+        "Stairs",
+        "0 min"
+      ],
+      [
+        "Walk",
+        "5 min"
+      ]
+    ],
+    "sections": [
+      [
+        "ABS 1 x (3 x 12)",
+        [
+          [
+            "Hanging Leg Raise",
+            null
+          ],
+          [
+            "Decline Leg Raise",
+            null
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "abs_fri",
+    "name": "Abs (Friday)",
+    "cardio": [
+      [
+        "Run",
+        "10 min"
+      ],
+      [
+        "Stairs",
+        "0 min"
+      ],
+      [
+        "Walk",
+        "5 min"
+      ]
+    ],
+    "sections": [
+      [
+        "ABS 1 x (3 x 12)",
+        [
+          [
+            "Cable Oblique",
+            null
+          ],
+          [
+            "Leg Raise Oblique",
+            null
           ]
         ]
       ]
