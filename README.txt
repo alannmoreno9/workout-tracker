@@ -414,3 +414,9 @@ VERSION 45 NEW GYM MONDAY PLAN
 - Bell Curl and Bell Reverse Curl have separate history keys for Biceps and Forearms, so their values cannot overwrite each other.
 - Historical Monday exercises remain in Progress, labeled Previous gym, and existing saved data and storage key are retained.
 - No changes to the other workout plans.
+
+VERSION 46 NEW GYM WEDNESDAY PLAN
+- Replaced Wednesday's Back (6), Low Back (2), and Triceps (6) exercises with the supplied names and sequence. New weights start blank.
+- Abs remains unchanged and last. Separate section saves and completion tracking remain intact.
+- Previous Wednesday exercise history remains visible in Progress, labeled Previous gym. Full-workout resaves retain retired exercise values, as for Monday.
+- Existing storage key and all other workout plans retained.

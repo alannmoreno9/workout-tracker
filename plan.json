@@ -472,51 +472,27 @@
         "BACK 3 x (3 x 12)",
         [
           [
-            "Hammer Strength MTS High Row",
-            90
+            "Bell Row",
+            null
           ],
           [
-            "Life Fitness Machine Row",
-            115
+            "Bell Fly",
+            null
           ],
           [
-            "Matrix Diverging Seater Row",
-            100
+            "Cable Row",
+            null
           ],
           [
-            "Life Fitness Cable Row",
-            65
+            "Cable Pulldown",
+            null
           ],
           [
-            "Life Fitness Pulldown",
-            150
+            "Machine Row",
+            null
           ],
           [
-            "Nitroevo Lat Pulldown",
-            120
-          ],
-          [
-            "Hammer Strength Lat Pulldown",
-            145
-          ],
-          [
-            "Matrix Diverging Lat Pulldown",
-            120
-          ],
-          [
-            "Hammer Strength Iso-Lateral High Row",
-            90
-          ],
-          [
-            "Hammer Strength Iso-Lateral Low Row",
-            90
-          ],
-          [
-            "Hammer Strength Iso-Lateral Front Lat Pulldown",
-            90
-          ],
-          [
-            "Life Fitness Rear Deltoid Fly",
+            "Machine Pulldown",
             null
           ]
         ]
@@ -525,15 +501,11 @@
         "LOW BACK 1 x (3 x 12)",
         [
           [
-            "Life Fitness Back Extension",
-            160
+            "Bell Extension",
+            null
           ],
           [
-            "Matrix Back Extension",
-            150
-          ],
-          [
-            "Body Back Extension",
+            "Machine Extension",
             null
           ]
         ]
@@ -562,36 +534,28 @@
         "TRICEPS 3 x (3 x 6)",
         [
           [
-            "Hammer Strength Triceps Extension",
-            100
-          ],
-          [
-            "Matrix Triceps Extension",
-            120
-          ],
-          [
-            "Nitroevo Triceps Extension",
-            60
-          ],
-          [
-            "Life Fitness Triceps Press",
-            130
-          ],
-          [
-            "Body Dip",
+            "Body Diamond Pushups",
             null
           ],
           [
-            "Bar Press (Cable)",
-            50
+            "Body Dips",
+            null
           ],
           [
-            "Reverse Bar Press (Cable)",
-            42.5
+            "Bell Overhead Press",
+            null
           ],
           [
-            "Rope Press (Cable)",
-            42.5
+            "Cable Press",
+            null
+          ],
+          [
+            "Cable Reverse Press",
+            null
+          ],
+          [
+            "Cable Rope Press",
+            null
           ]
         ]
       ]

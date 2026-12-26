@@ -202,8 +202,8 @@ function historyExerciseLabel(key){
   const parts=key.split('||');
   return parts.length===2 ? parts[1]+' ('+sectionDisplayName('biceps',parts[0])+')' : key;
 }
-function retainedMondayWeights(id,date){
-  if(id!=='chest' && id!=='biceps') return {};
+function retainedPreviousGymWeights(id,date){
+  if(!['chest','biceps','back','triceps'].includes(id)) return {};
   const w=PLAN.find(x=>x.id===id);
   const active=new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(id,sec,ex))));
   const old=recordForDateWorkout(date,id)?.weights||{};
@@ -441,7 +441,7 @@ function buildSharedCardioRecord(){
 function saveRecord(id, sharedCardio=null){
   const w=PLAN.find(x=>x.id===id);
   if(!w) return;
-  const date=today(), weights=retainedMondayWeights(id,date);
+  const date=today(), weights=retainedPreviousGymWeights(id,date);
   const cardio=id==='cardio'
     ? buildSharedCardioRecord()
     : (sharedCardio ? {...sharedCardio} : {});
@@ -944,7 +944,7 @@ function clearChecks(id){
   persist('Checks cleared'); showWorkout(id);
 }
 function saveToday(id){
-  const w=PLAN.find(x=>x.id===id), date=today(), weights=retainedMondayWeights(id,date), cardio={};
+  const w=PLAN.find(x=>x.id===id), date=today(), weights=retainedPreviousGymWeights(id,date), cardio={};
   for(const [name] of w.cardio){ const v=getCardioMinutes(id,name); if(v!==''&&v!=null&&Number.isFinite(Number(v))) cardio[name]=Number(v); }
   for(const [sec,exs] of w.sections) for(const [ex] of exs){
     const v=getWeight(id,sec,ex);
@@ -1038,8 +1038,8 @@ function showProgress(filter='all'){
     const recs=recsFor(w.id); if(!recs.length) continue;
     const activeNames=[...new Set(w.sections.flatMap(([sec,exs])=>exs.map(([ex])=>historyWeightKey(w.id,sec,ex))))];
     const activeSet=new Set(activeNames);
-    // Retired Monday exercises remain visible in Progress, but not in daily inputs.
-    const retiredNames=['chest','biceps'].includes(w.id)
+    // Retired Monday and Wednesday exercises remain visible in Progress, but not in daily inputs.
+    const retiredNames=['chest','biceps','back','triceps'].includes(w.id)
       ? [...new Set(recs.flatMap(r=>Object.keys(r.weights||{})))].filter(ex=>!activeSet.has(ex)) : [];
     const names=[...activeNames,...retiredNames];
     let titleAdded=false;
@@ -1185,7 +1185,7 @@ async function init(){
   });
 
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js?v=45',{scope:'./'}).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=46',{scope:'./'}).catch(()=>{});
   }
   showHome();
 }
